@@ -25,6 +25,7 @@ const AT=['placeholder','aria-label','title','alt'];
 function attrs(n){for(const a of AT){const v=n.getAttribute(a);if(v){const w=tr(v);if(w!==v)n.setAttribute(a,w)}}}
 function walk(n){if(n.nodeType===3){if(!skip(n.parentElement)){const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}else if(n.nodeType===1){if(raw(n))return;attrs(n);if(n.tagName!=='TEXTAREA')n.childNodes.forEach(walk)}}
 if(LANG==='ar'){const d=document.documentElement;d.lang='ar';d.dir='rtl';
+ const localizedDescription=document.querySelector('meta[name=\"description:ar\"]');if(localizedDescription)document.querySelector('meta[name=\"description\"]')?.setAttribute('content',localizedDescription.content);if(document.body.dataset.page==='home')document.title='\u0641\u0644\u0648\u0643\u0633 - \u0623\u062f\u0648\u0627\u062a \u0645\u062c\u0627\u0646\u064a\u0629 \u0639\u0628\u0631 \u0627\u0644\u0625\u0646\u062a\u0631\u0646\u062a | \u062a\u0637\u0648\u064a\u0631 \u0633\u0644\u0645\u0627\u0646 \u0623\u0645\u064a\u0646';
  const fixTitle=()=>{const p=document.title.split(' · ');const v=tr(p[0]);if(v!==p[0]){p[0]=v;document.title=p.join(' · ')}};
  const go=()=>{walk(document.body);fixTitle()};go();
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')walk(m.target);else if(!raw(m.target))attrs(m.target)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT})}
