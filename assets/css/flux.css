@@ -40,7 +40,7 @@ footer{margin-top:56px;padding:24px 0 32px;border-top:1px solid var(--line);colo
 @media (max-width:860px){body,body.collapsed{padding-left:0;--sw:280px}#nav{transform:translateX(-100%);width:280px}#nav.open{transform:none}
 #nav .lb,body.collapsed .lb{display:inline!important}body.collapsed .xs{display:block}body.collapsed #nav h3,body.collapsed #nav form{display:block}body.collapsed #nav .nh .brand span{display:inline}#cl{display:none}.topbar{display:flex;position:sticky;top:0;z-index:20;justify-content:space-between;align-items:center;padding:8px 14px;background:#0b1324f2;border-bottom:1px solid var(--line)}
 #ov{position:fixed;inset:0;background:#0009;z-index:25;opacity:0;pointer-events:none;transition:opacity var(--ease);display:block}#ov.on{opacity:1;pointer-events:auto}.two{grid-template-columns:1fr}.main{padding:16px 16px 0}}
-@media (min-width:861px){#xc{display:none}}
+@media (min-width:861px){#xc{display:none}body.collapsed #nav .nh{flex-direction:column;justify-content:center;gap:8px;padding:0}body.collapsed #nav .nh .brand{width:36px;height:36px;justify-content:center}body.collapsed #nav .nh #cl{width:42px;min-width:42px;height:42px;padding:0}body.collapsed #nav .header-controls{flex-direction:column;align-items:center;gap:6px;margin:0 0 12px}body.collapsed #nav .nl{justify-content:center;padding-inline:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 [dir=rtl] body{padding-left:0;padding-right:var(--sw)}
 [dir=rtl] #nav{inset:0 0 0 auto;border-right:0;border-left:1px solid var(--line)}
